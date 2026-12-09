@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CatchTheBus – live APSRTC bus tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><div class="ld-bus"></div><p>Loading live buses…</p></div>
+
+
+<header class="nav">
+  <a class="brand" href="#home">
+    <img src="/images/logo.jpeg" alt="CatchTheBus Logo" class="site-logo">
+    Catch<b>TheBus</b>
+  </a>
+
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+
+  <nav id="menu">
+    <a href="#home">Home</a>
+    <a href="#live">Live Tracking</a>
+    <a href="#routes">Routes</a>
+    <a href="#about">About</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+
+  <div class="nav-r">
+    <button class="icon-btn" id="themeBtn" title="Switch dark / light theme">🌙</button>
+    <a class="btn primary sm" href="admin.html">Login</a>
+  </div>
+</header>
+
+
+<section id="home" class="hero">
+  <div class="hero-txt">
+    <h1>Catch your APSRTC bus<br>with live GPS.</h1>
+    <p>Every bus currently reporting a GPS position in the community APSRTC feed, with its route, next stop and arrival time when the feed provides them.</p>
+    <div class="search">
+      <div class="tabs"><button class="tab on" data-t="num">Bus number</button><button class="tab" data-t="route">Source → Destination</button></div>
+      <form id="fNum" class="srow"><input id="qNum" placeholder="Registration, e.g. AP39Z1234" autocomplete="off" maxlength="30"><button class="btn primary">Track bus</button></form>
+      <form id="fRoute" class="srow hide"><input id="qFrom" placeholder="From (optional)" maxlength="60"><button type="button" class="icon-btn" id="swap" title="Swap">⇄</button><input id="qTo" placeholder="Destination" maxlength="60"><button class="btn primary">Find buses</button></form>
+    </div>
+    <div class="stats">
+      <div><b id="sFeed">–</b><span>vehicles in feed</span></div>
+      <div><b id="sLive">–</b><span>live GPS</span></div>
+      <div><b id="sDel">–</b><span>delayed</span></div>
+      <div><b id="sStale">–</b><span>stale / offline</span></div>
+    </div>
+  </div>
+  <div class="hero-img"><img src="/images/amaravathi.jpeg" alt="APSRTC Amaravathi bus" class="h1"><img src="/images/dolphin_cruiser.jpeg" alt="APSRTC Dolphin Cruiser bus" class="h2"></div>
+</section>
+
+<section id="live" class="live">
+  <div class="sec-h"><h2>Live tracking</h2>
+    <div class="ctl">
+      <select id="fType"><option value="">All bus types</option></select>
+      <select id="fStat"><option value="">All status</option><option>Live</option><option>Delayed</option><option>At stop</option><option>Stale</option><option>Offline</option></select>
+      <select id="mapStyle"><option value="osm">Map: Standard</option><option value="sat">Map: Satellite</option></select>
+      <button class="btn ghost sm" id="reset">Reset</button>
+    </div>
+  </div>
+  <div class="feedbar" id="feedbar"><i class="dot"></i><span id="feedTxt">Connecting to the live feed…</span></div>
+  <div class="banner hide" id="banner"></div>
+  <div class="live-grid">
+    <aside class="list" id="list"></aside>
+    <div class="mapwrap"><div id="map"></div>
+      <div class="map-fab"><button class="icon-btn" id="fit" title="Show all Andhra Pradesh">⤢</button></div>
+      <div class="legend"><span><i class="lg s-Live"></i>Live</span><span><i class="lg s-Delayed"></i>Delayed</span><span><i class="lg s-Atstop"></i>At stop</span><span><i class="lg s-Stale"></i>Stale</span></div>
+      <aside class="dpanel hide" id="dpanel"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="stops">
+  <div class="sec-h"><h2>Nearby bus stops</h2><button class="btn ghost sm" id="locate">Use my location</button></div>
+  <p class="muted" id="locTxt">Showing stops near Vijayawada.</p>
+  <div class="stop-grid" id="stops"></div>
+</section>
+
+<section id="routes" class="routes">
+  <div class="sec-h"><h2>Busiest routes right now</h2></div>
+  <div class="route-grid" id="routeGrid"><p class="muted">Loading…</p></div>
+</section>
+
+<section id="about" class="about">
+  <h2>About CatchTheBus</h2>
+  <p>CatchTheBus shows APSRTC vehicle positions from a community-maintained GTFS-Realtime feed. Bus type is inferred from route names where possible and shown as “Unclassified” otherwise. Route, next-stop and ETA details appear only when the feed provides them for that bus.</p>
+  <p class="muted"><b>Data source:</b> <a href="https://github.com/reclaimchennai/apsrtc" target="_blank" rel="noopener">reclaim.city community APSRTC data</a>, an unofficial feed built from the public APSRTC Live Track app, licensed under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL) 1.0</a>. Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+</section>
+<footer><p><b>CatchTheBus is an independent passenger information project and is not affiliated with or endorsed by APSRTC.</b></p>
+<p>Data: reclaim.city (ODbL 1.0, unofficial) · Map © OpenStreetMap contributors · © 2026 CatchTheBus</p></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

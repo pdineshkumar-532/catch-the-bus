@@ -1,0 +1,20 @@
+{
+  "name": "catchthebus",
+  "version": "2.0.0",
+  "private": true,
+  "description": "CatchTheBus: independent APSRTC passenger information, built on the community reclaim.city GTFS/GTFS-Realtime feeds (ODbL).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "import-gtfs": "node gtfsImport.js",
+    "test": "node test/run.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "compression": "^1.7.5",
+    "express": "^4.21.0"
+  }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CatchTheBus Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><a class="brand" href="index.html"><span class="logo">C</span>Catch<b>TheBus</b> Admin</a>
+  <div class="nav-r" style="margin-left:auto"><button class="icon-btn" id="themeBtn">🌙</button><a class="btn sm" href="index.html">Public site</a><button class="btn primary sm hide" id="out">Logout</button></div></header>
+
+<form class="acard" id="login"><h2>Admin login</h2>
+  <input id="u" placeholder="Username" autocomplete="username" required><input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+  <div class="err" id="err"></div><button class="btn primary">Login</button>
+  <p class="muted" style="font-size:.8rem;margin:0">First start: the password was printed in the server console.</p></form>
+
+<main class="admin hide" id="dash">
+  <h2>Dashboard</h2>
+  <div class="acards" id="cards"></div>
+  <div class="feedbar" id="feedbar"><i class="dot"></i><span id="feedTxt"></span><button class="btn ghost sm" id="refreshNow" style="margin-left:auto">Poll feed now</button></div>
+  <div class="tabs"><button class="tab on" data-p="pv">Bus management</button><button class="tab" data-p="pr">Route management</button><button class="tab" data-p="pl">Feed log</button></div>
+  <div id="pv"><div class="srow" style="margin-bottom:10px"><input id="sv" placeholder="Search registration…" maxlength="30"></div><div class="tscroll"><table class="tbl"><thead><tr><th>Registration</th><th>Status</th><th>Route / destination</th><th>GPS age</th><th>Hidden</th><th>Note</th><th></th></tr></thead><tbody id="tv"></tbody></table></div></div>
+  <div id="pr" class="hide"><div class="srow" style="margin-bottom:10px"><input id="sr" placeholder="Search route id, number or name…" maxlength="40"></div><div class="tscroll"><table class="tbl"><thead><tr><th>Route</th><th>Live buses</th><th>Display name (alias)</th><th>Hidden</th><th></th></tr></thead><tbody id="tr"></tbody></table></div></div>
+  <div id="pl" class="hide"><div class="tscroll"><table class="tbl"><thead><tr><th>Time</th><th>Result</th><th>Vehicles</th><th>Invalid</th><th>Trip updates</th><th>ms</th><th>Details</th></tr></thead><tbody id="tl"></tbody></table></div></div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
